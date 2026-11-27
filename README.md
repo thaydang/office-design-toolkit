@@ -1,128 +1,50 @@
-# Office Design Toolkit Skill
+# KHTN Production Skills
 
-A production-ready Office skill system for AI agents to create **high-quality DOCX/XLSX/PPTX/PDF** outputs with a strict workflow:
+**Phiên bản 1.2.0** — bộ kỹ năng biên tập, kiểm định và xuất bản học liệu Khoa học tự nhiên THCS (lớp 6–9).
 
-1. **Content first**
-2. **Structure second**
-3. **Design third**
-4. **QA before delivery**
+## Phạm vi
+Vật lí – Hóa học – Sinh học – toán và dữ liệu – đánh giá – học liệu – hình ảnh khoa học – dàn trang và xuất bản.
 
-This repository packages the Office workflow and design references used to produce professional client-facing documents consistently.
+## Danh mục skill
+- `00-khtn-production-router`: định tuyến nhiệm vụ và chọn skill.
+- `01-khtn-scientific-style-core`: quy tắc nền về ký hiệu, đơn vị, số và kiểu chữ.
+- `02-khtn-physics-notation`: ký hiệu và trình bày Vật lí.
+- `03-khtn-chemistry-equations`: công thức, ion và phương trình Hóa học.
+- `04-khtn-biology-notation`: tên khoa học, DNA/RNA và sơ đồ Sinh học.
+- `05-khtn-math-equations`: biểu thức, công thức, phương trình và biến đổi toán học.
+- `06-khtn-data-tables-graphs`: bảng, đồ thị, số đo, CSCN và làm tròn.
+- `07-khtn-assessment-formatting`: đề kiểm tra, đáp án, rubric và chấm điểm.
+- `08-khtn-qa-lint`: kiểm định nội dung và phân loại lỗi.
+- `09-khtn-publishing-output`: bảo toàn ký hiệu khi xuất DOCX/PDF/Slides.
+- `10-khtn-print-production`: dàn trang A4 và nghiệm thu bản in.
+- `11-khtn-learning-document`: biên tập đề cương, tài liệu lý thuyết, bài tập và phiếu học tập.
+- `12-khtn-scientific-visuals`: lựa chọn, thiết kế và kiểm tra hình/sơ đồ/đồ thị.
 
----
+## Pipeline mặc định
+`router → scientific-style-core → domain skill(s) → math/data → assessment hoặc learning-document → scientific-visuals (nếu cần) → QA lint → publishing-output → print-production (nếu in)`
 
-## Why this project exists
+Không phải nhiệm vụ nào cũng cần chạy tất cả skill; router chọn theo loại nội dung và định dạng đầu ra.
 
-Most agent-generated documents fail because they style too early, skip structure, or output visually inconsistent files.
+## Thứ tự ưu tiên
+1. An toàn và chính xác khoa học.
+2. Bảo toàn ý nghĩa, dữ kiện và yêu cầu gốc.
+3. Chuẩn ký hiệu, đơn vị, số liệu và thuật ngữ.
+4. Phù hợp chương trình và nhận thức người học.
+5. Khả năng đọc, khả năng sử dụng và tính sư phạm.
+6. Thẩm mỹ trình bày.
 
-This toolkit fixes that by enforcing:
+## Chế độ xử lý
+- `strict`: đề kiểm tra chính thức/tài liệu phát hành; không nghiệm thu khi còn lỗi BLOCKER hoặc MAJOR chưa xử lí.
+- `teaching`: cho phép giản lược có kiểm soát, phải tránh tạo ngộ nhận.
+- `draft`: phát hiện lỗi lớn, chưa cam kết hoàn thiện để phát hành.
 
-- deterministic document workflow
-- reusable design system tokens
-- QA gates before final delivery
-- no leakage of internal style-guidance text into user-facing content
+## Nguồn chuẩn và giới hạn
+Các quy tắc SI và ký hiệu khoa học được áp dụng theo các tài liệu chuẩn được nêu trong `PRODUCTION_SPEC.md`. Các văn bản pháp lí phải được kiểm tra hiệu lực tại thời điểm áp dụng; bộ skill không tự xác nhận hiệu lực hiện hành. Các cổng QA là checklist cho người/agent, không mặc nhiên là phần mềm lint tự động.
 
----
+## Ghi chú về nguồn bổ sung trong lần nâng cấp
+Hai tệp `Soạn đề kiểm tra in ấn.txt` và `Soạn tài liệu KHTN9.txt` được cung cấp trong dự án là bản mô tả kết quả hai sản phẩm đã biên tập, không phải tài liệu quy trình/hướng dẫn đầy đủ. Vì vậy, bản 1.2.0 dùng chúng làm **case tham chiếu** cho yêu cầu đầu ra (đề có hình, đáp án/hướng dẫn chấm; tài liệu có sơ đồ, bảng, phiếu học tập, đáp án CER; kiểm tra lỗi khoa học và dữ kiện giả định), không gán các chi tiết của hai sản phẩm đó thành quy tắc phổ quát.
 
-## Key capabilities
-
-- DOCX-focused design system and delivery standard
-- Modular references for workflow policy, design tokens, and QA
-- Brand-aware styling rules (including primary brand color systems)
-- Support for alternate style packs from approved sample docs
-- Explicit operating mode for fast tasks without skipping phase order
-
----
-
-## Skill structure
-
-```text
-office-design-toolkit/
-├── SKILL.md
-├── README.md
-└── references/
-    ├── workflow-policy.md
-    ├── design-system-docx.md
-    └── qa-checklists.md
-```
-
-### `SKILL.md`
-Core skill contract and execution standard.
-
-### `references/workflow-policy.md`
-Mandatory phase sequence and operating policy.
-
-### `references/design-system-docx.md`
-Typography, color tokens, table rules, brand overrides, adaptive palette modes.
-
-### `references/qa-checklists.md`
-Content / structure / design / technical quality gates.
-
----
-
-## Workflow standard (mandatory)
-
-For Office outputs, always run in this order:
-
-1. **Content Draft** — objective, audience, key facts, actions
-2. **Structure Design** — heading hierarchy, information architecture, table/list decisions
-3. **Visual Design & Polish** — style tokens, spacing, consistency, readability
-4. **QA & Delivery** — content + structure + design + technical checks
-
----
-
-## Design philosophy
-
-- Green-led brand identity can be preserved while adapting dark/light tone by document context.
-- Pastel accent colors may be used selectively for creative documents while maintaining a green anchor.
-- Readability and hierarchy are prioritized over decoration.
-
----
-
-## Installation
-
-### Option A — Use as local skill folder
-Place this folder inside your skills directory:
-
-```bash
-~/.agents/skills/office-design-toolkit
-```
-
-### Option B — Clone from GitHub
-
-```bash
-git clone https://github.com/0xAstroAlpha/office-design-toolkit.git
-```
-
-Then connect it to your agent's skill loading path.
-
----
-
-## Usage notes
-
-- Do not insert internal style instructions in final documents unless explicitly requested by the user.
-- Keep phase order even when user asks for faster turnaround.
-- Apply brand tokens before final styling pass.
-
----
-
-## Roadmap
-
-- Add PPTX and XLSX visual QA presets
-- Add optional template assets for common business document types
-- Add packaging script for one-command skill distribution
-
----
-
-## License
-
-MIT (or your preferred license; update as needed).
-
----
-
-## Credits
-
-Created with product direction and quality standards by:
-
-**Lê Huy Đức Anh — Founder, Vidtory.ai**
-
+## Phiên bản
+- `1.0.0`: bộ skill nền.
+- `1.1.0`: mở rộng SI, chữ số có nghĩa, làm tròn, độ không đảm bảo, thuật ngữ biểu thức/công thức/phương trình, checklist QA.
+- `1.2.0`: bổ sung skill chuyên biệt cho học liệu, hình ảnh khoa học, dàn trang và nghiệm thu bản in; cập nhật router, pipeline và tiêu chí nghiệm thu.

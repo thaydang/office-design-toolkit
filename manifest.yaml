@@ -1,0 +1,48 @@
+package: khtn-production-skills
+version: 1.2.0
+language: vi
+scope: Khoa học tự nhiên THCS 6-9
+skills:
+  - id: khtn-production-router
+    path: 00-khtn-production-router/SKILL.md
+  - id: khtn-scientific-style-core
+    path: 01-khtn-scientific-style-core/SKILL.md
+  - id: khtn-physics-notation
+    path: 02-khtn-physics-notation/SKILL.md
+  - id: khtn-chemistry-equations
+    path: 03-khtn-chemistry-equations/SKILL.md
+  - id: khtn-biology-notation
+    path: 04-khtn-biology-notation/SKILL.md
+  - id: khtn-math-equations
+    path: 05-khtn-math-equations/SKILL.md
+  - id: khtn-data-tables-graphs
+    path: 06-khtn-data-tables-graphs/SKILL.md
+  - id: khtn-assessment-formatting
+    path: 07-khtn-assessment-formatting/SKILL.md
+  - id: khtn-qa-lint
+    path: 08-khtn-qa-lint/SKILL.md
+  - id: khtn-publishing-output
+    path: 09-khtn-publishing-output/SKILL.md
+  - id: khtn-print-production
+    path: 10-khtn-print-production/SKILL.md
+  - id: khtn-learning-document
+    path: 11-khtn-learning-document/SKILL.md
+  - id: khtn-scientific-visuals
+    path: 12-khtn-scientific-visuals/SKILL.md
+pipeline:
+  default:
+    - khtn-scientific-style-core
+    - domain-skill
+    - khtn-qa-lint
+    - khtn-publishing-output
+  assessment_print:
+    - khtn-assessment-formatting
+    - khtn-qa-lint
+    - khtn-publishing-output
+    - khtn-print-production
+  learning_document:
+    - khtn-learning-document
+    - domain-skill
+    - khtn-scientific-visuals
+    - khtn-qa-lint
+    - khtn-publishing-output
